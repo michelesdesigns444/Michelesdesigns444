@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michele's Designs — Printables & Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot-pink: #FF2D78;
+    --sunshine: #FFD200;
+    --electric-blue: #1A4BFF;
+    --mint: #00D68F;
+    --deep: #0A0A14;
+    --cream: #FFF9F0;
+    --pink-light: #FFF0F5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: var(--cream);
+    border-bottom: 2.5px solid var(--deep);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--hot-pink); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    text-decoration: none; color: var(--deep);
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--hot-pink); }
+  .nav-cta {
+    background: var(--hot-pink); color: #fff !important;
+    padding: 0.5rem 1.4rem; border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #d4195e !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -150px;
+    width: 600px; height: 600px;
+    background: var(--sunshine);
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.25;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--sunshine);
+    color: var(--deep);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--deep);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .accent { color: var(--hot-pink); }
+  .hero h1 .underline-yellow {
+    position: relative; display: inline-block;
+  }
+  .hero h1 .underline-yellow::after {
+    content: '';
+    position: absolute; left: 0; bottom: -4px; right: 0;
+    height: 8px; background: var(--sunshine);
+    z-index: -1; border-radius: 4px;
+  }
+  .hero p {
+    font-size: 1.1rem; line-height: 1.7;
+    color: #444; max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--deep); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500;
+    font-size: 0.95rem; letter-spacing: 0.3px;
+    border: 2.5px solid var(--deep);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-primary:hover { background: var(--hot-pink); border-color: var(--hot-pink); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent; color: var(--deep);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500;
+    font-size: 0.95rem;
+    border: 2.5px solid var(--deep);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--deep); color: #fff; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .mock-card {
+    border-radius: 16px;
+    border: 2.5px solid var(--deep);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    position: relative;
+    transition: transform 0.25s;
+  }
+  .mock-card:hover { transform: translateY(-4px); }
+  .mock-card.pink { background: #FFD6E5; color: #8B0033; }
+  .mock-card.yellow { background: #FFF3A0; color: #5C4200; }
+  .mock-card.blue { background: #D0DAFF; color: #0A1A6B; }
+  .mock-card.green { background: #C2F5E2; color: #003D25; }
+  .mock-card.tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .mock-card-label {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    background: rgba(255,255,255,0.85);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem; font-weight: 500;
+    padding: 5px 10px; border-radius: 8px;
+    color: var(--deep);
+  }
+  .mock-icon { font-size: 2.5rem; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 2.5px solid var(--deep);
+    border-bottom: 2.5px solid var(--deep);
+    background: var(--hot-pink);
+    overflow: hidden; padding: 0.8rem 0;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: #fff; white-space: nowrap;
+  }
+  .marquee-track span em { color: var(--sunshine); font-style: normal; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION BASE */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--hot-pink); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: #555; font-size: 1rem; line-height: 1.7;
+    max-width: 560px; margin-bottom: 3rem;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--deep); }
+  .categories .section-label { color: var(--sunshine); }
+  .categories .section-title { color: #fff; }
+  .categories .section-sub { color: #aaa; }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .cat-card {
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    border: 2px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .cat-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.4); }
+  .cat-card.c1 { background: #1A0030; }
+  .cat-card.c2 { background: #001A3A; }
+  .cat-icon {
+    font-size: 2.2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .cat-desc { font-size: 0.88rem; color: #999; line-height: 1.5; }
+  .cat-count {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--hot-pink); color: #fff;
+    font-size: 0.72rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 100px;
+  }
+
+  /* SHOP / PRODUCTS */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    border: 2.5px solid var(--deep);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: #fff;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 6px 0 var(--deep);
+  }
+  .product-thumb {
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    position: relative;
+    border-bottom: 2.5px solid var(--deep);
+  }
+  .product-thumb.bg1 { background: #FFD6E5; color: #8B0033; }
+  .product-thumb.bg2 { background: #FFF3A0; color: #5C4200; }
+  .product-thumb.bg3 { background: #D0DAFF; color: #0A1A6B; }
+  .product-thumb.bg4 { background: #C2F5E2; color: #003D25; }
+  .product-thumb.bg5 { background: #FFE0CC; color: #6B2000; }
+  .product-thumb.bg6 { background: #E8D0FF; color: #3A006B; }
+  .product-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--sunshine);
+    color: var(--deep); font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 100px;
+    border: 1.5px solid var(--deep);
+  }
+  .product-tag.new { background: var(--mint); }
+  .product-info { padding: 1rem 1.2rem 1.2rem; }
+  .product-name {
+    font-weight: 500; font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .product-type { font-size: 0.78rem; color: #888; margin-bottom: 0.75rem; }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--hot-pink);
+  }
+  .add-btn {
+    background: var(--deep); color: #fff;
+    border: none; border-radius: 100px;
+    padding: 0.4rem 1rem; font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--hot-pink); }
+
+  /* WHY US */
+  .why { background: var(--pink-light); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 2.5px solid var(--deep);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    transition: transform 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); }
+  .feature-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    border: 2px solid var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .fi1 { background: #FFD6E5; }
+  .fi2 { background: #FFF3A0; }
+  .fi3 { background: #D0DAFF; }
+  .fi4 { background: #C2F5E2; }
+  .feature-title { font-weight: 500; font-size: 1rem; margin-bottom: 0.5rem; }
+  .feature-desc { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--sunshine); }
+  .testimonials .section-title { color: var(--deep); }
+  .testimonials .section-sub { color: #5C4200; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .testi-card {
+    background: #fff;
+    border: 2.5px solid var(--deep);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .testi-stars { color: var(--hot-pink); font-size: 1rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.93rem; line-height: 1.7; color: #333; margin-bottom: 1rem; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem; color: #fff;
+    border: 2px solid var(--deep);
+  }
+  .testi-name { font-weight: 500; font-size: 0.88rem; }
+  .testi-role { font-size: 0.78rem; color: #888; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--electric-blue);
+    padding: 5rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    border-top: 2.5px solid var(--deep);
+    border-bottom: 2.5px solid var(--deep);
+  }
+  .cta-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; color: #fff; line-height: 1.15;
+    max-width: 600px;
+  }
+  .cta-banner h2 span { color: var(--sunshine); }
+  .btn-white {
+    display: inline-block;
+    background: #fff; color: var(--deep);
+    padding: 1rem 2.5rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500;
+    font-size: 1rem; white-space: nowrap;
+    border: 2.5px solid var(--deep);
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-white:hover { background: var(--sunshine); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); color: #fff;
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+  }
+  .footer-brand .logo { color: #fff; display: block; margin-bottom: 1rem; }
+  .footer-brand p { color: #aaa; font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: #aaa; margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a {
+    text-decoration: none; color: #ccc; font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--hot-pink); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: #666;
+  }
+  .footer-bottom a { color: #666; text-decoration: none; }
+  .footer-bottom a:hover { color: var(--hot-pink); }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    nav ul { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cta-banner { text-align: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Michele's <span>Designs</span></div>
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✦ Digital Downloads — Instant Access</div>
+    <h1>
+      Beautiful <span class="accent">Designs</span><br>
+      <span class="underline-yellow">Ready to Print</span>
+    </h1>
+    <p>Printables and templates that save you time and make everything look stunning — from planners and party packs to business templates and more.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#categories" class="btn-outline">Browse Categories</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mock-card pink tall">
+      <div class="mock-icon">🌸</div>
+      <div class="mock-card-label">Floral Planner Pack</div>
+    </div>
+    <div class="mock-card yellow">
+      <div class="mock-icon">📅</div>
+      <div class="mock-card-label">Weekly Template</div>
+    </div>
+    <div class="mock-card blue">
+      <div class="mock-icon">✉️</div>
+      <div class="mock-card-label">Business Card Kit</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>✦ Printables</span>
+    <span><em>Instant Download</em></span>
+    <span>✦ Templates</span>
+    <span><em>High Resolution</em></span>
+    <span>✦ Commercial License Available</span>
+    <span><em>New Designs Weekly</em></span>
+    <span>✦ Printables</span>
+    <span><em>Instant Download</em></span>
+    <span>✦ Templates</span>
+    <span><em>High Resolution</em></span>
+    <span>✦ Commercial License Available</span>
+    <span><em>New Designs Weekly</em></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">Browse By Type</div>
+  <div class="section-title" style="color:#fff;">What are you<br>looking for?</div>
+  <p class="section-sub">Two signature collections — built with love and ready to download the second you check out.</p>
+  <div class="cat-grid fade-up">
+    <div class="cat-card c1">
+      <div class="cat-count">35+ items</div>
+      <span class="cat-icon">🖨️</span>
+      <div class="cat-name">Printables</div>
+      <p class="cat-desc">Planners, wall art, party packs, journals, trackers, and more — print at home or at your local shop.</p>
+    </div>
+    <div class="cat-card c2">
+      <div class="cat-count">20+ items</div>
+      <span class="cat-icon">📐</span>
+      <div class="cat-name">Templates</div>
+      <p class="cat-desc">Fully editable business, social media, and personal templates. Customize in Canva, Word, or Google Docs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-label">Featured Products</div>
+  <div class="section-title">New &amp; Popular</div>
+  <p class="section-sub">All files are high-resolution and download instantly — no waiting, no shipping.</p>
+  <div class="product-grid fade-up">
+
+    <div class="product-card">
+      <div class="product-thumb bg1">
+        <div class="product-tag new">New</div>
+        🌸
+      </div>
+      <div class="product-info">
+        <div class="product-name">Floral Weekly Planner</div>
+        <div class="product-type">Printable · PDF</div>
+        <div class="product-footer">
+          <div class="product-price">$4.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-thumb bg2">
+        <div class="product-tag">Bestseller</div>
+        📊
+      </div>
+      <div class="product-info">
+        <div class="product-name">Business Proposal Template</div>
+        <div class="product-type">Template · Canva + DOCX</div>
+        <div class="product-footer">
+          <div class="product-price">$7.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-thumb bg3">
+        <div class="product-tag new">New</div>
+        🎉
+      </div>
+      <div class="product-info">
+        <div class="product-name">Birthday Party Pack</div>
+        <div class="product-type">Printable · 12-piece Set</div>
+        <div class="product-footer">
+          <div class="product-price">$6.50</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-thumb bg4">
+        <div class="product-tag">Popular</div>
+        📱
+      </div>
+      <div class="product-info">
+        <div class="product-name">Instagram Post Template Bundle</div>
+        <div class="product-type">Template · 30 Canva Slides</div>
+        <div class="product-footer">
+          <div class="product-price">$9.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-thumb bg5">
+        🌿
+      </div>
+      <div class="product-info">
+        <div class="product-name">Self-Care Journal</div>
+        <div class="product-type">Printable · 30 Pages PDF</div>
+        <div class="product-footer">
+          <div class="product-price">$5.49</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-thumb bg6">
+        <div class="product-tag">Bestseller</div>
+        💼
+      </div>
+      <div class="product-info">
+        <div class="product-name">Invoice + Receipt Template</div>
+        <div class="product-type">Template · Google Sheets + XLSX</div>
+        <div class="product-footer">
+          <div class="product-price">$3.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="section-label">Why Michele's Designs</div>
+  <div class="section-title">Designed with care,<br>delivered instantly</div>
+  <p class="section-sub">Every file is made by me — a real designer who obsesses over the details so you don't have to.</p>
+  <div class="features-grid fade-up">
+    <div class="feature-card">
+      <div class="feature-icon fi1">⚡</div>
+      <div class="feature-title">Instant Download</div>
+      <p class="feature-desc">Your files are ready the moment you check out — no waiting, no shipping, ever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi2">✏️</div>
+      <div class="feature-title">Fully Editable</div>
+      <p class="feature-desc">Templates open in Canva, Google Docs, or Word — customize colors, fonts, and text in minutes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi3">🖨️</div>
+      <div class="feature-title">Print-Ready Quality</div>
+      <p class="feature-desc">High-res 300 DPI files that look crisp at home, at a copy shop, or at a professional printer.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi4">💌</div>
+      <div class="feature-title">Real Support</div>
+      <p class="feature-desc">Got a question? I personally respond to every message — usually within a few hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Happy Customers</div>
+  <div class="section-title">People love their downloads</div>
+  <p class="section-sub">Real reviews from real customers who found exactly what they needed.</p>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The floral planner is absolutely gorgeous. I've been looking for something like this for months — so happy I found Michele's shop!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#FF2D78;">JL</div>
+        <div>
+          <div class="testi-name">Jessica L.</div>
+          <div class="testi-role">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The business proposal template saved me SO much time. It looks completely professional and was easy to customize. Worth every penny."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#1A4BFF;">MP</div>
+        <div>
+          <div class="testi-name">Marcus P.</div>
+          <div class="testi-role">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Downloaded the birthday party pack and printed everything at home — it looked amazing! My daughter was thrilled. Will definitely be back."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#00D68F;">SR</div>
+        <div>
+          <div class="testi-name">Samantha R.</div>
+          <div class="testi-role">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to find your <span>perfect design?</span></h2>
+  <a href="#shop" class="btn-white">Browse the Shop</a>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Michele's <span style="color:var(--hot-pink)">Designs</span></span>
+      <p>Bright, bold printables and templates for people who want their stuff to look great — without spending hours designing from scratch.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">All Products</a></li>
+        <li><a href="#categories">Printables</a></li>
+        <li><a href="#categories">Templates</a></li>
+        <li><a href="#shop">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Licensing</a></li>
+        <li><a href="#">Contact Me</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Michele's Designs. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.textContent;
+      this.textContent = 'Added ✓';
+      this.style.background = '#00D68F';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+      }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
